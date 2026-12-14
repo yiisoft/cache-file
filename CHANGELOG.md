@@ -2,6 +2,7 @@
 
 ## 3.2.1 under development
 
+- Chg #118: Replace Psalm with PHPStan (@dyaskur)
 - Chg #90, #91, #95: Adjust supported PHP versions to be 8.1 — 8.5 (@vjik, @samdark)
 - Enh #97: Explicitly import classes and constants in "use" section (@mspirkov)
 - Chg #93: Deprecate `FileCache::with*()` methods in favor of constructor parameters (@samdark)

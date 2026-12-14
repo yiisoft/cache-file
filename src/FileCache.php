@@ -35,6 +35,8 @@ use function substr;
 use function unlink;
 use function unserialize;
 
+use function strval;
+
 use const LOCK_EX;
 use const LOCK_SH;
 use const LOCK_UN;
@@ -72,8 +74,6 @@ final class FileCache implements CacheInterface
      * This number should be between 0 and 1000000. A value 0 means no GC will be performed at all.
      *
      * @see FileCache::$cachePath
-     *
-     * @throws CacheException If failed to create cache directory.
      */
     public function __construct(
         private readonly string $cachePath,
@@ -166,6 +166,7 @@ final class FileCache implements CacheInterface
 
     public function getMultiple(iterable $keys, mixed $default = null): iterable
     {
+        /** @var array<string> $keys */
         $keys = $this->iterableToArray($keys);
         $this->validateKeys($keys);
         $results = [];
@@ -177,10 +178,14 @@ final class FileCache implements CacheInterface
         return $results;
     }
 
+    /**
+     * @param iterable<array-key, mixed> $values
+     */
     public function setMultiple(iterable $values, int|DateInterval|null $ttl = null): bool
     {
+        /** @var array<array-key, mixed> $values */
         $values = $this->iterableToArray($values);
-        $this->validateKeys(array_map(\strval(...), array_keys($values)));
+        $this->validateKeys(array_map(strval(...), array_keys($values)));
 
         foreach ($values as $key => $value) {
             $this->set((string) $key, $value, $ttl);
@@ -191,6 +196,7 @@ final class FileCache implements CacheInterface
 
     public function deleteMultiple(iterable $keys): bool
     {
+        /** @var array<string> $keys */
         $keys = $this->iterableToArray($keys);
         $this->validateKeys($keys);
 
@@ -453,10 +459,9 @@ final class FileCache implements CacheInterface
     /**
      * Converts iterable to array.
      *
-     * @psalm-template TKey
-     * @psalm-template TValue
-     * @psalm-param iterable<TKey, TValue> $iterable
-     * @psalm-return array<TKey, TValue>
+     * @param iterable<mixed, mixed> $iterable
+     *
+     * @return array<mixed, mixed>
      */
     private function iterableToArray(iterable $iterable): array
     {
@@ -472,6 +477,7 @@ final class FileCache implements CacheInterface
             return true;
         }
 
+        /** @var array{message?: string}|null $lastError */
         $lastError = error_get_last();
 
         if ($lastError === null) {
