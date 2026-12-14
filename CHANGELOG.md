@@ -2,6 +2,7 @@
 
 ## 3.2.1 under development
 
+- Enh #119: Add PHP 8.6 support (@dyaskur)
 - Chg #118: Replace Psalm with PHPStan (@dyaskur)
 - Chg #90, #91, #95: Adjust supported PHP versions to be 8.1 — 8.5 (@vjik, @samdark)
 - Enh #97: Explicitly import classes and constants in "use" section (@mspirkov)
